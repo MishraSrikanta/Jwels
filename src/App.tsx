@@ -5,6 +5,7 @@
  *   /login          shared sign-in
  *   /app/*          owner console — module routes are entitlement-gated
  *   /dev/*          platform super-admin
+ * 
  *
  * The heavy owner and developer bundles are lazily imported so a customer
  * visiting the storefront never downloads the back office.
