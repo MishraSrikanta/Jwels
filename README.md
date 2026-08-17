@@ -13,21 +13,41 @@ Developer console     →  businesses · plans · features · permissions · sys
 
 ---
 
+**This repository is the frontend only** — a standalone Vite + React app, ready
+to deploy to Vercel as-is. It expects an API implementing the contract in
+`BACKEND-FLOW.md`; without one, the storefront reports that it cannot reach the
+boutique and the console cannot sign anyone in.
+
 ## Quick start
 
 ```bash
 npm install
-npm run dev
+npm run dev            # http://localhost:5173
 ```
 
 | Surface | URL |
 | --- | --- |
 | Storefront | http://localhost:5173 |
 | Sign in | http://localhost:5173/login |
-| API | http://localhost:4000/api/health |
 
-The database seeds itself on first run. `npm run seed` rebuilds the demo data
-from scratch.
+`/api/*` is proxied to `http://localhost:4000` in dev. Point it elsewhere with
+`VITE_API_PROXY`, or set `VITE_API_BASE_URL` to call an API on another origin
+directly.
+
+## Deploying to Vercel
+
+Import the repository — `vercel.json` supplies the build, the SPA rewrite that
+keeps `/login`, `/store/:slug` and `/dev` alive across a hard refresh, and the
+asset cache headers. The only setting you need is the API:
+
+| Variable | Value |
+| --- | --- |
+| `VITE_API_BASE_URL` | `https://your-api.example.com` |
+
+It is read at build time, so change it and redeploy. Leave it unset only if you
+add a Vercel rewrite from `/api/*` to your backend instead. Whichever you pick,
+the API must allow your Vercel origin through CORS, and — if you use uploaded
+images — serve `/uploads/*` from the same origin as the API.
 
 ### Demo accounts
 
@@ -51,8 +71,9 @@ collection — on the storefront *and* in the API.
 
 ## Rebranding: one file
 
-Everything user-visible lives in **`shared/site.config.js`**, imported by both
-the server and the client. Change it once and the whole product follows.
+Everything user-visible lives in **`src/config/site.config.js`**, reached
+everywhere through the `@config` alias. Change it once and the whole app
+follows.
 
 | Section | Controls |
 | --- | --- |
@@ -76,7 +97,7 @@ Every image and video field accepts either form:
 
 | Form | Example |
 | --- | --- |
-| Local file | `'media/hero-gold.jpg'` → `client/public/media/hero-gold.jpg` |
+| Local file | `'media/hero-gold.jpg'` → `public/media/hero-gold.jpg` |
 | Root-relative | `'/media/hero-gold.jpg'` |
 | Remote URL | `'https://cdn.example.com/necklace.jpg'` |
 | Uploaded in-app | `'/uploads/<businessId>/abc.jpg'` |
@@ -85,7 +106,7 @@ Every image and video field accepts either form:
 Absolute values pass through untouched, so local and remote mix freely. To move
 every local asset to a CDN, set `media.basePath` — nothing else changes.
 
-See `client/public/media/README.md` for recommended sizes. The homepage film
+See `public/media/README.md` for recommended sizes. The homepage film
 ships as a local `showcase.mp4`; replace it with your own footage and the
 section picks it up on the next reload.
 
@@ -106,8 +127,8 @@ shadow languages and three decorative treatments, switched by a single
 | Corners | 2px | 14px | 4px |
 | Signature | Floating gold dust | A single cool sweep | Prism refraction |
 
-Design tokens live in `client/src/index.css`; the labels and copy live in the
-shared config.
+Design tokens live in `src/index.css`; the labels and copy live in the site
+config.
 
 ---
 
@@ -173,39 +194,31 @@ read out at the counter is exactly the number that gets printed.
 
 ## Architecture
 
+Vite · React · TypeScript · Tailwind · Framer Motion.
+
 ```
-shared/site.config.js      one file: branding, copy, imagery, plans, seed data
-│
-├── server/                Express (ESM)
-│   ├── lib/               store · entitlements · pricing · auth · invoicePdf
-│   └── routes/            auth · business · products · inventory · customers
-│                          sales · invoices · reports · storefront · developer · uploads
-└── client/                Vite · React · TypeScript · Tailwind · Framer Motion
-    ├── store/             public storefront (three themes)
-    ├── owner/             business console
-    └── dev/               platform super-admin
+src/config/site.config.js   one file: branding, copy, imagery, plans
+src/
+├── store/                  public storefront (three themes)
+├── owner/                   business console
+├── dev/                     platform super-admin
+├── pages/                   sign-in, activation
+├── lib/                     api client · session + entitlements · formatting
+├── theme/                   the three registers
+└── components/              shared primitives
 ```
 
-Persistence is a JSON document store behind a repository-shaped API
-(`server/src/lib/store.js`) with atomic writes. Everything else talks to that
-interface, so moving to Postgres or Mongo means reimplementing one file rather
-than rewriting the routes.
+The API is a separate deployment. `src/lib/api.ts` is the only file that knows
+how to reach it, and `src/lib/auth.tsx` mirrors the server's entitlement
+resolution so the UI hides what is not granted — the API refuses it
+independently. Hiding a button is not authorization.
 
-### Security
+**`BACKEND-FLOW.md`** is the full backend specification: the data model, the
+credential-generation flow, every endpoint with request and response shapes, the
+error codes this client branches on, and the build order.
 
-- bcrypt password hashing; JWTs carry a `tokenVersion` so a password change
-  invalidates every existing session.
-- Business-level data isolation pinned from the token on every scoped route.
-- Server-side entitlement checks on every write path.
-- Zod validation on every request body.
-- Uploads: extension + MIME allow-list, magic-byte sniffing, generated random
-  filenames, per-tenant folders, 25 MB cap.
-- Rate limiting on the API and — tighter — on the login route.
-- Audit log for every privileged action.
-- Helmet, CORS allow-list, no stack traces in responses.
-
-Before deploying: set `JWT_SECRET`, change every seeded password, and set
-`demoAccounts.showOnLogin: false`.
+Before going live: set `demoAccounts.showOnLogin: false` in the site config to
+hide the quick-login buttons.
 
 ---
 
@@ -213,11 +226,10 @@ Before deploying: set `JWT_SECRET`, change every seeded password, and set
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | API + client with hot reload |
-| `npm run build` | Production client build into `client/dist` |
-| `npm start` | Serve API and the built client from one process on `:4000` |
-| `npm run seed` | Rebuild the demo dataset from `shared/site.config.js` |
-| `npm --workspace client run typecheck` | Full TypeScript check |
+| `npm run dev` | Dev server on `:5173`, `/api` proxied to `:4000` |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the built output locally |
+| `npm run typecheck` | Full TypeScript check |
 
 ---
 

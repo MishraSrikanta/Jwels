@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="gold">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf6ee" />
+    <meta name="description" content="Aurevia — fine jewellery, crafted by hand. Gold, silver and diamond collections, with a complete inventory and billing platform for the atelier behind them." />
+    <title>Aurevia · Fine Jewellery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      One request for all the type systems.
+
+        Gold     Cormorant Garamond (display) · Pinyon Script (accent) · Jost (UI)
+        Silver   Space Grotesk      (display) · Italianno    (accent) · Inter (UI)
+        Diamond  Bodoni Moda        (display) · Parisienne   (accent) · Manrope (UI)
+
+      The script faces are used only for short accent lines above headings —
+      never for anything a reader has to work through.
+    -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Italianno&family=Jost:wght@200;300;400;500;600&family=Manrope:wght@300;400;500;600;700&family=Parisienne&family=Pinyon+Script&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* First-paint shell so the boot screen never flashes unstyled. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #faf6ee;
+        z-index: 999;
+        transition: opacity 0.6s ease;
+      }
+      #boot .mark {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2rem;
+        letter-spacing: 0.42em;
+        color: #9a762e;
+        text-indent: 0.42em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot"><div class="mark">AUREVIA</div></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

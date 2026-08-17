@@ -1,0 +1,381 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   THEME TOKENS
+
+   Three storefront identities plus one console identity. They are not tints of
+   each other: each redefines colour, type, radius, shadow *and* the decorative
+   gradients, so Gold reads as warm heritage, Silver as cool modernism and
+   Diamond as glass-and-light. `data-theme` on <html> is the only switch.
+   ========================================================================== */
+
+:root {
+  --radius-card: 2px;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --c-positive: 61 122 92;
+  --c-warning: 176 124 38;
+  --c-critical: 168 62 62;
+
+  --shadow-soft: 0 1px 2px rgb(20 17 13 / 0.04), 0 8px 24px -12px rgb(20 17 13 / 0.12);
+  --shadow-lift: 0 2px 6px rgb(20 17 13 / 0.05), 0 32px 64px -32px rgb(20 17 13 / 0.3);
+  --shadow-glow: 0 0 0 1px rgb(var(--c-accent) / 0.15), 0 24px 60px -30px rgb(var(--c-accent) / 0.4);
+}
+
+/* ------------------------------------------------------- GOLD · warm luxury */
+[data-theme='gold'] {
+  --c-canvas: 250 246 238;
+  --c-surface: 255 253 249;
+  --c-raised: 245 238 226;
+  --c-ink: 28 22 15;
+  --c-muted: 122 110 92;
+  --c-faint: 176 164 145;
+  --c-line: 227 216 197;
+  --c-accent: 154 118 46;
+  --c-accent-soft: 232 214 176;
+  --c-accent-ink: 255 251 242;
+  --c-halo: 214 178 106;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --font-ui: 'Jost', system-ui, sans-serif;
+
+  --radius-card: 2px;
+  --grain-opacity: 0.05;
+  --hero-overlay: linear-gradient(
+    to bottom,
+    rgb(24 18 10 / 0.55) 0%,
+    rgb(24 18 10 / 0.28) 42%,
+    rgb(24 18 10 / 0.72) 100%
+  );
+  --section-wash: radial-gradient(120% 90% at 50% 0%, rgb(233 213 172 / 0.5), transparent 62%);
+}
+
+/* --------------------------------------------- SILVER · modern minimalism */
+[data-theme='silver'] {
+  --c-canvas: 244 246 248;
+  --c-surface: 255 255 255;
+  --c-raised: 234 238 242;
+  --c-ink: 17 21 26;
+  --c-muted: 104 114 126;
+  --c-faint: 158 168 180;
+  --c-line: 214 221 229;
+  --c-accent: 71 88 106;
+  --c-accent-soft: 209 218 227;
+  --c-accent-ink: 255 255 255;
+  --c-halo: 168 184 200;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-script: 'Italianno', 'Snell Roundhand', cursive;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  --radius-card: 14px;
+  --grain-opacity: 0.03;
+  --hero-overlay: linear-gradient(
+    to bottom,
+    rgb(14 18 24 / 0.42) 0%,
+    rgb(14 18 24 / 0.12) 45%,
+    rgb(244 246 248 / 0.92) 100%
+  );
+  --section-wash: linear-gradient(180deg, rgb(224 231 238 / 0.7), transparent 55%);
+  --shadow-soft: 0 1px 2px rgb(17 21 26 / 0.04), 0 10px 30px -18px rgb(17 21 26 / 0.18);
+  --shadow-lift: 0 2px 8px rgb(17 21 26 / 0.06), 0 36px 70px -40px rgb(17 21 26 / 0.35);
+}
+
+/* ------------------------------------------- DIAMOND · crystal elegance */
+[data-theme='diamond'] {
+  --c-canvas: 252 253 255;
+  --c-surface: 255 255 255;
+  --c-raised: 243 246 251;
+  --c-ink: 8 10 14;
+  --c-muted: 96 106 124;
+  --c-faint: 154 165 184;
+  --c-line: 224 231 241;
+  --c-accent: 42 78 128;
+  --c-accent-soft: 214 228 245;
+  --c-accent-ink: 255 255 255;
+  --c-halo: 150 194 240;
+
+  --font-display: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --font-script: 'Parisienne', 'Snell Roundhand', cursive;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-ui: 'Manrope', system-ui, sans-serif;
+
+  --radius-card: 4px;
+  --grain-opacity: 0.02;
+  --hero-overlay: linear-gradient(
+    to bottom,
+    rgb(6 10 18 / 0.5) 0%,
+    rgb(6 10 18 / 0.16) 40%,
+    rgb(252 253 255 / 0.96) 100%
+  );
+  --section-wash: radial-gradient(100% 70% at 50% 0%, rgb(196 221 248 / 0.55), transparent 60%);
+  --shadow-soft: 0 1px 2px rgb(8 10 14 / 0.04), 0 12px 40px -22px rgb(42 78 128 / 0.25);
+  --shadow-lift: 0 2px 10px rgb(8 10 14 / 0.05), 0 40px 80px -44px rgb(42 78 128 / 0.4);
+}
+
+/* --------------------------------- CONSOLE · owner + developer workspaces */
+[data-theme='console'] {
+  --c-canvas: 246 245 243;
+  --c-surface: 255 255 255;
+  --c-raised: 240 238 234;
+  --c-ink: 24 23 21;
+  --c-muted: 111 108 102;
+  --c-faint: 158 155 148;
+  --c-line: 226 223 217;
+  --c-accent: 138 106 47;
+  --c-accent-soft: 234 224 203;
+  --c-accent-ink: 255 255 255;
+  --c-halo: 205 176 118;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --radius-card: 10px;
+}
+
+[data-theme='platform'] {
+  --c-canvas: 12 13 16;
+  --c-surface: 21 23 28;
+  --c-raised: 29 32 39;
+  --c-ink: 236 238 242;
+  --c-muted: 148 155 168;
+  --c-faint: 104 112 126;
+  --c-line: 43 47 56;
+  --c-accent: 196 164 96;
+  --c-accent-soft: 58 51 34;
+  --c-accent-ink: 16 15 12;
+  --c-halo: 196 164 96;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-script: 'Italianno', cursive;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --radius-card: 10px;
+
+  --c-positive: 92 186 140;
+  --c-warning: 216 168 74;
+  --c-critical: 224 108 108;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -18px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 2px 8px rgb(0 0 0 / 0.5), 0 40px 80px -40px rgb(0 0 0 / 0.9);
+}
+
+/* ========================================================================== */
+
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-body antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--c-accent) / 0.18);
+    color: rgb(var(--c-ink));
+  }
+
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* A restrained scrollbar — the default one is too loud against ivory. */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--c-canvas)); }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-line));
+    border: 3px solid rgb(var(--c-canvas));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-faint)); }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent) / 0.6);
+    outline-offset: 3px;
+  }
+
+  input, select, textarea, button { font-family: inherit; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1400px] px-6 md:px-10 lg:px-14; }
+  .shell-narrow { @apply mx-auto w-full max-w-[880px] px-6 md:px-10; }
+
+  .eyebrow {
+    @apply text-eyebrow uppercase text-accent font-ui font-medium;
+  }
+
+  /**
+   * Script accent — the short line that sits above an editorial heading.
+   * Each theme has its own hand (Pinyon / Italianno / Parisienne), so the same
+   * device reads as three different brands. Never used for body copy: these
+   * faces are for four or five words at a time.
+   */
+  .script-accent {
+    font-family: var(--font-script);
+    @apply text-accent leading-none;
+    font-size: clamp(1.75rem, 2.6vw, 2.6rem);
+    letter-spacing: 0.01em;
+  }
+
+  /* Italianno and Parisienne sit small on the em, so they need a nudge up. */
+  [data-theme='silver'] .script-accent,
+  [data-theme='platform'] .script-accent {
+    font-size: clamp(2.1rem, 3.2vw, 3.1rem);
+  }
+  [data-theme='diamond'] .script-accent {
+    font-size: clamp(1.9rem, 2.9vw, 2.8rem);
+  }
+
+  .script-accent-sm {
+    font-family: var(--font-script);
+    @apply text-accent leading-none;
+    font-size: clamp(1.5rem, 2vw, 1.95rem);
+  }
+
+  /* Editorial display heading — the storefront's signature type treatment. */
+  .display {
+    @apply font-display font-light tracking-tightest;
+  }
+
+  [data-theme='silver'] .display { @apply font-normal tracking-tight; }
+  [data-theme='diamond'] .display { @apply font-normal; }
+
+  .rule { @apply h-px w-full bg-line; }
+
+  .surface-card {
+    @apply bg-surface border border-line rounded-card;
+  }
+
+  /* Soft metallic / glass surface. Each theme gives it a different character. */
+  .glass {
+    background: rgb(var(--c-surface) / 0.72);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid rgb(var(--c-line) / 0.8);
+  }
+
+  [data-theme='diamond'] .glass {
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.85) 0%,
+      rgb(232 242 255 / 0.55) 50%,
+      rgb(255 255 255 / 0.8) 100%
+    );
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), var(--shadow-soft);
+  }
+
+  [data-theme='gold'] .glass {
+    background: linear-gradient(135deg, rgb(255 253 248 / 0.86), rgb(243 232 210 / 0.6));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), var(--shadow-soft);
+  }
+
+  /* Metallic text used sparingly, on the largest headings only. */
+  .metal-text {
+    background: linear-gradient(
+      100deg,
+      rgb(var(--c-accent)) 0%,
+      rgb(var(--c-halo)) 30%,
+      rgb(var(--c-accent)) 55%,
+      rgb(var(--c-halo)) 80%,
+      rgb(var(--c-accent)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline-top { box-shadow: inset 0 1px 0 rgb(var(--c-line)); }
+
+  /* Product image zoom container: the frame never moves, only the image scales. */
+  .zoom-frame {
+    @apply relative overflow-hidden;
+    isolation: isolate;
+  }
+  .zoom-frame img {
+    transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+    will-change: transform;
+  }
+  .zoom-frame:hover img,
+  .zoom-frame:focus-within img,
+  .zoom-frame[data-active='true'] img {
+    transform: scale(1.08);
+    filter: brightness(1.04) saturate(1.04);
+  }
+
+  /* Sheen sweep across a product image on hover — light catching metal. */
+  .zoom-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.28) 47%,
+      transparent 62%
+    );
+    transform: translateX(-60%);
+    transition: opacity 0.5s ease;
+  }
+  .zoom-frame:hover::after,
+  .zoom-frame[data-active='true']::after {
+    opacity: 1;
+    animation: sheen 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes sheen {
+    from { transform: translateX(-60%); }
+    to { transform: translateX(60%); }
+  }
+
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: var(--grain-opacity, 0.04);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--c-raised)) 25%,
+      rgb(var(--c-line) / 0.5) 37%,
+      rgb(var(--c-raised)) 63%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+/* Respect the user's motion preference — luxury should never be nauseating. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .zoom-frame:hover img { transform: none; }
+}
