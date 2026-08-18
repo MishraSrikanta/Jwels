@@ -1,6 +1,8 @@
 /** Thin fetch wrapper: attaches the bearer token, unwraps JSON, normalises errors. */
 
-const TOKEN_KEY = 'aurevia.token';
+import { STORAGE_PREFIX } from '@config';
+
+const TOKEN_KEY = `${STORAGE_PREFIX}.token`;
 
 export const tokenStore = {
   get: () => localStorage.getItem(TOKEN_KEY),
@@ -106,6 +108,18 @@ export async function request<T = any>(path: string, options: Options = {}): Pro
   if (res.status === 204) return undefined as T;
 
   const isJson = res.headers.get('content-type')?.includes('application/json');
+
+  /**
+   * A *successful* response that is not JSON means an SPA catch-all answered
+   * the /api request with index.html — the deploy has no backend. Without this
+   * the HTML string would be handed to a component expecting data, and the
+   * page would crash on the first property access.
+   */
+  if (!HAS_REAL_API && !isJson) {
+    apiUnreachable = true;
+    return demoResponse<T>(method, buildUrl(path), query, rest.body);
+  }
+
   const payload = isJson ? await res.json().catch(() => ({})) : await res.text();
 
   if (!res.ok) {

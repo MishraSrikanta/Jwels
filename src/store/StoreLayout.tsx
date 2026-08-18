@@ -18,7 +18,7 @@ import { useAsync, useLockBodyScroll, useScrolled } from '../lib/hooks';
 import { THEMES, useTheme, type ThemeName } from '../theme/ThemeProvider';
 import { JewelGlyph, EmptyState, Button } from '../components/ui';
 import LoadingScreen from '../components/LoadingScreen';
-import { copy, platform, store } from '@config';
+import { copy, platform, store, SHOP_LOADING_NAME } from '@config';
 
 export interface StoreProfile {
   store: {
@@ -64,7 +64,7 @@ export default function StoreLayout() {
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); }, [location.pathname]);
 
-  if (loading) return <LoadingScreen label={slug.toUpperCase()} />;
+  if (loading) return <LoadingScreen label={SHOP_LOADING_NAME} />;
 
   if (error || !data) {
     /**

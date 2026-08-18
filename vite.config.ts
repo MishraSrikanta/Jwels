@@ -1,12 +1,46 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { APP_TITLE, SHOP_LOADING_NAME, platform } from './src/config/site.config.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
+/**
+ * index.html cannot import the site config, so the brand used to be typed into
+ * it by hand — the one place a rename silently missed. These tokens are filled
+ * in from the config instead, at dev-server time and at build time alike.
+ *
+ * `order: 'pre'` runs this before Vite's own %ENV% substitution, so the tokens
+ * are gone by the time that sees the file.
+ */
+function siteConfigHtml(): Plugin {
+  const values: Record<string, string> = {
+    '%APP_TITLE%': APP_TITLE,
+    '%APP_MARK%': SHOP_LOADING_NAME,
+    '%APP_DESCRIPTION%': platform.description,
+  };
+
+  const escapeHtml = (s: string) => s
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  return {
+    name: 'site-config-html',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return Object.entries(values).reduce(
+          (out, [token, value]) => out.replaceAll(token, escapeHtml(String(value ?? ''))),
+          html,
+        );
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [siteConfigHtml(), react()],
   resolve: {
     alias: {
       // The one file that carries all branding, copy and imagery.

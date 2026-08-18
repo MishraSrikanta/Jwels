@@ -22,6 +22,10 @@ declare module '@config' {
   export const SHOP_TAGLINE: string;
   export const SHOP_FOUNDED_YEAR: number;
   export const SHOP_SLUG: string;
+  /** Wordmark shown on the full-screen loading splash. */
+  export const SHOP_LOADING_NAME: string;
+  /** Namespace for browser storage keys — session token, dismissed notices. */
+  export const STORAGE_PREFIX: string;
 
   export const SHOP_PHONE: string;
   export const SHOP_EMAIL: string;
@@ -51,6 +55,12 @@ declare module '@config' {
   export const METAL_RATES: Record<string, Record<string, number>>;
   export const MEDIA_BASE_PATH: string;
   export const UNSPLASH_PARAMS: string;
+
+  /* Films. A direct .mp4/.webm link, a local 'media/…' path, or null. */
+  export const VIDEO_SHOWCASE: string | null;
+  export const VIDEO_HERO_GOLD: string | null;
+  export const VIDEO_HERO_SILVER: string | null;
+  export const VIDEO_HERO_DIAMOND: string | null;
 
   /** Turn any name into a URL-safe slug — how SHOP_SLUG is derived. */
   export function slugify(value: string): string;

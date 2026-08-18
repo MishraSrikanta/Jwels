@@ -16,6 +16,7 @@ import { useAuth } from '../lib/auth';
 import { titleCase } from '../lib/format';
 import { ThemeScope, THEMES } from '../theme/ThemeProvider';
 import { Button, Field, Input, JewelGlyph, Select, Switch, Textarea, useToast } from '../components/ui';
+import { SHOP_NAME } from '@config';
 
 const STEPS = [
   { id: 'business', title: 'Your business', blurb: 'The name above the door and who to reach.' },
@@ -150,7 +151,7 @@ export default function SetupWizard() {
                 {step === 0 && (
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field label="Shop name" required className="sm:col-span-2">
-                      <Input value={form.name} onChange={(e) => set('', { name: e.target.value })} placeholder="Aurevia Maison" />
+                      <Input value={form.name} onChange={(e) => set('', { name: e.target.value })} placeholder={SHOP_NAME} />
                     </Field>
                     <Field label="Legal business name" hint="As registered">
                       <Input value={form.legalName} onChange={(e) => set('', { legalName: e.target.value })} />

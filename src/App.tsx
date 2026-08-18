@@ -5,7 +5,6 @@
  *   /login          shared sign-in
  *   /app/*          owner console — module routes are entitlement-gated
  *   /dev/*          platform super-admin
- * 
  *
  * The heavy owner and developer bundles are lazily imported so a customer
  * visiting the storefront never downloads the back office.
@@ -17,7 +16,7 @@ import { ThemeProvider } from './theme/ThemeProvider';
 import { ToastProvider, FeatureLocked } from './components/ui';
 import LoadingScreen from './components/LoadingScreen';
 import DemoBadge from './components/DemoBadge';
-import { store } from '@config';
+import { store, SHOP_LOADING_NAME } from '@config';
 
 import StoreLayout from './store/StoreLayout';
 import Home from './store/Home';
@@ -55,7 +54,7 @@ export default function App() {
         <ToastProvider>
           <AuthProvider>
             <DemoBadge />
-            <Suspense fallback={<LoadingScreen />}>
+            <Suspense fallback={<LoadingScreen label={SHOP_LOADING_NAME} />}>
               <Routes>
                 {/* The demo lands on the flagship storefront named in the config. */}
                 <Route path="/" element={<Navigate to={`/store/${store.slug}`} replace />} />
@@ -143,7 +142,7 @@ const AuditModule = lazy(() => import('./dev/DevPages').then((m) => ({ default: 
 /** Setup sits outside OwnerLayout (it is full-bleed) so it guards itself. */
 function SetupWizardRoute() {
   const { user, business, loading } = useAuth();
-  if (loading) return <LoadingScreen label="AUREVIA" />;
+  if (loading) return <LoadingScreen label={SHOP_LOADING_NAME} />;
   if (!user || !business) return <Navigate to="/login" replace />;
   if (user.role === 'developer') return <Navigate to="/dev" replace />;
   // A temporary password outranks onboarding — activate first.

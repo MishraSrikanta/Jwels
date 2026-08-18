@@ -19,7 +19,7 @@ import { initials } from '../lib/format';
 import { ThemeScope } from '../theme/ThemeProvider';
 import { Badge, JewelGlyph } from '../components/ui';
 import LoadingScreen from '../components/LoadingScreen';
-import { platform } from '@config';
+import { SHOP_LOADING_NAME } from '@config';
 
 interface NavEntry {
   to: string;
@@ -49,7 +49,7 @@ export default function OwnerLayout() {
   const location = useLocation();
   useLockBodyScroll(mobileOpen);
 
-  if (loading) return <LoadingScreen label={platform.shortName} />;
+  if (loading) return <LoadingScreen label={SHOP_LOADING_NAME} />;
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   if (user.role === 'developer') return <Navigate to="/dev" replace />;
   if (!business) return <Navigate to="/login" replace />;

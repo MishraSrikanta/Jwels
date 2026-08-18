@@ -25,6 +25,7 @@ import {
   Table, Tabs, Td, Textarea, Th, useToast,
 } from '../components/ui';
 import { DevBody, DevHeader } from './DevLayout';
+import { platform } from '@config';
 import { ChartTooltip, Panel } from '../owner/Dashboard';
 import BrandOnboarding from './Onboarding';
 import ClientAccess from './ClientAccess';
@@ -39,7 +40,7 @@ export function DevDashboard() {
 
   return (
     <>
-      <DevHeader title="Platform" subtitle="Every business running on Aurevia" />
+      <DevHeader title="Platform" subtitle={`Every business running on ${platform.name}`} />
       <DevBody className="space-y-5">
         <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-5">
           {loading ? Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-24" />) : (

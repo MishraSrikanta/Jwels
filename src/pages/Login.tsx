@@ -18,7 +18,7 @@ import { useAuth } from '../lib/auth';
 import { ThemeScope } from '../theme/ThemeProvider';
 import { Button, Field, Input, JewelGlyph, useToast } from '../components/ui';
 import LoadingScreen from '../components/LoadingScreen';
-import { copy, demoAccounts, images, platform, store } from '@config';
+import { copy, demoAccounts, images, platform, store, SHOP_LOADING_NAME } from '@config';
 
 /**
  * Quick-login buttons for the seeded demo. Set `demoAccounts.showOnLogin: false`
@@ -42,7 +42,7 @@ export default function Login() {
   const [challenging, setChallenging] = useState<string | null>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
-  if (loading) return <LoadingScreen label={platform.shortName} />;
+  if (loading) return <LoadingScreen label={SHOP_LOADING_NAME} />;
   if (user) return <Navigate to={user.role === 'developer' ? '/dev' : '/app'} replace />;
 
   const goHome = () => navigate(`/store/${store.slug}`);

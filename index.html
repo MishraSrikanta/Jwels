@@ -4,8 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#faf6ee" />
-    <meta name="description" content="Aurevia — fine jewellery, crafted by hand. Gold, silver and diamond collections, with a complete inventory and billing platform for the atelier behind them." />
-    <title>Aurevia · Fine Jewellery</title>
+    <!--
+      The three tokens below are filled in from src/config/site.config.js at
+      build time by the `siteConfigHtml` plugin in vite.config.ts. Do not write
+      the brand name here by hand — change it in the config and it follows.
+    -->
+    <meta name="description" content="%APP_DESCRIPTION%" />
+    <title>%APP_TITLE%</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,7 +50,7 @@
     </style>
   </head>
   <body>
-    <div id="boot"><div class="mark">AUREVIA</div></div>
+    <div id="boot"><div class="mark">%APP_MARK%</div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

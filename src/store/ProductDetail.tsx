@@ -20,7 +20,7 @@ import { Button, EmptyState, StockBadge } from '../components/ui';
 import LoadingScreen from '../components/LoadingScreen';
 import { useStore } from './StoreLayout';
 import ProductCard, { type StoreProduct } from './components/ProductCard';
-import { copy, platform } from '@config';
+import { copy, SHOP_LOADING_NAME } from '@config';
 
 interface DetailPayload {
   product: StoreProduct & {
@@ -53,7 +53,7 @@ export default function ProductDetail() {
   const [lightbox, setLightbox] = useState(false);
   useEffect(() => setImageIndex(0), [productId]);
 
-  if (loading) return <LoadingScreen label={platform.shortName} />;
+  if (loading) return <LoadingScreen label={SHOP_LOADING_NAME} />;
 
   if (error || !data) {
     return (

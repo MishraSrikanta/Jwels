@@ -38,6 +38,14 @@
  * ============================================================================
  */
 
+/**
+ * Turn any name into a URL-safe slug. Defined first because the control panel
+ * below derives values from it.
+ */
+export const slugify = (value) => String(value)
+  .normalize('NFKD').replace(/[̀-ͯ]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+
 /* ========================================================================== */
 /*  0. THE CONTROL PANEL — change these                                        */
 /* ========================================================================== */
@@ -45,7 +53,7 @@
 /* -------------------------------------------------------------- 0a. identity */
 
 /** The software product itself. Shown in page titles and the platform console. */
-export const PROJECT_NAME = 'Aurevia';
+export const PROJECT_NAME = 'Kamala';
 
 /** The company that publishes the software. Used on legal lines. */
 export const PROJECT_LEGAL_NAME = `${PROJECT_NAME} Technologies`;
@@ -54,18 +62,18 @@ export const PROJECT_LEGAL_NAME = `${PROJECT_NAME} Technologies`;
 export const PROJECT_TAGLINE = 'Fine jewellery, end to end.';
 
 /** Bare domain. Drives support mail, the website link and generated logins. */
-export const PROJECT_DOMAIN = 'aurevia.io';
+export const PROJECT_DOMAIN = 'Kamala.io';
 
 /* ---------------------------------------------------------- 0b. the shop */
 
 /** The jewellery business itself — the name above the door. */
-export const SHOP_NAME = 'Aurevia Maison';
+export const SHOP_NAME = 'Kamala Maison';
 
 /** The person who owns it. */
 export const OWNER_NAME = 'Ananya Raghunathan';
 
 /** Registered entity name, for invoices and GST. */
-export const SHOP_LEGAL_NAME = 'Aurevia Fine Jewellery Private Limited';
+export const SHOP_LEGAL_NAME = 'Kamala Fine Jewellery Private Limited';
 
 /** Shown under the shop name across the storefront. */
 export const SHOP_TAGLINE = 'Hand-made in Chennai since 1974';
@@ -78,7 +86,23 @@ export const SHOP_FOUNDED_YEAR = 1974;
  * rename moves the address with it. Pin it, as here, to keep a short URL or to
  * match a slug your API already seeded.
  */
-export const SHOP_SLUG = 'aurevia';
+export const SHOP_SLUG = 'Kamala';
+
+/** Wordmark on the full-screen loading splash, and on the first-paint shell. */
+export const SHOP_LOADING_NAME = 'KAMALA';
+
+/** Browser tab title. Also used as the og/social title. */
+export const APP_TITLE = `${PROJECT_NAME} · Fine Jewellery`;
+
+/**
+ * Namespace for anything this app stores in the browser — the session token,
+ * dismissed notices. Keyed off the project so two builds served from the same
+ * origin never read each other's session.
+ *
+ * Changing it signs everyone out, because the old token is left behind under
+ * the previous key.
+ */
+export const STORAGE_PREFIX = slugify(PROJECT_NAME);
 
 /* -------------------------------------------------------------- 0c. contact */
 
@@ -133,9 +157,9 @@ export const SECOND_SHOP_TAGLINE = 'Trusted gold since 1998';
 
 /** Per gram. The owner can change these in Settings once running. */
 export const METAL_RATES = {
-  gold: { '24K': 7480, '22K': 6855, '18K': 5610 },
-  silver: { 999: 96, 925: 89 },
-  platinum: { 950: 3240 },
+  gold: { '24K': 15589, '22K': 14290, '18K': 11692 },
+  silver: { 999: 270, 925: 255 },
+  platinum: { 950: 5367 },
 };
 
 /* ---------------------------------------------------------------- 0h. media */
@@ -150,6 +174,36 @@ export const MEDIA_BASE_PATH = '';
 /** Default query appended to the Unsplash demo photos. Ignores your own files. */
 export const UNSPLASH_PARAMS = 'auto=format&fit=crop&w=1600&q=80';
 
+/* ---------------------------------------------------------------- 0i. video */
+/*
+ *  FILMS — paste any custom video link here.
+ *
+ *  Each const below accepts three forms:
+ *
+ *    Custom link   'https://cdn.example.com/film.mp4'
+ *                  Any direct https link to an .mp4 or .webm — CloudFront, S3,
+ *                  Bunny, Cloudinary, your own server. Must be the file itself,
+ *                  not a player page: a YouTube or Vimeo *watch* URL will not
+ *                  work, because these are plain <video> elements.
+ *
+ *    Local file    'media/showcase.mp4'  ->  public/media/showcase.mp4
+ *
+ *    null          No film. The poster image is shown on its own, which is a
+ *                  perfectly good result — never leave a broken link here.
+ *
+ *  Whatever you set, keep the matching poster image set too. The poster paints
+ *  first and is what visitors see on phones, on reduced-motion settings, under
+ *  Save-Data, and while the film buffers.
+ */
+
+/** The full-screen film section on the homepage. */
+export const VIDEO_SHOWCASE = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260802_081931_d0adfc37-7ace-4c83-939e-4a6e0e9d9763.mp4';
+
+/** Optional film behind each collection's hero. null = poster only. */
+export const VIDEO_HERO_GOLD = null;
+export const VIDEO_HERO_SILVER = null;
+export const VIDEO_HERO_DIAMOND = null;
+
 /* ========================================================================== */
 /*  1. MEDIA RESOLUTION                                                        */
 /* ========================================================================== */
@@ -158,11 +212,6 @@ export const media = {
   basePath: MEDIA_BASE_PATH,
   unsplashParams: UNSPLASH_PARAMS,
 };
-
-/** Turn any name into a URL-safe slug. Used to derive the storefront address. */
-export const slugify = (value) => String(value)
-  .normalize('NFKD').replace(/[̀-ͯ]/g, '')
-  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 
 const ABSOLUTE = /^(https?:)?\/\//i;
 
@@ -272,12 +321,12 @@ export const store = {
 
 /* Hero backgrounds. Set the VIDEO consts to a file or URL to play film behind
    the hero; leave null to use the poster alone. */
-export const IMG_HERO_GOLD_VIDEO = null;          // e.g. 'media/hero-gold.mp4'
+export const IMG_HERO_GOLD_VIDEO = VIDEO_HERO_GOLD;
 export const IMG_HERO_GOLD_POSTER = unsplash('1611652022419-a9419f74343d', 2000);
-export const IMG_HERO_SILVER_VIDEO = null;
+export const IMG_HERO_SILVER_VIDEO = VIDEO_HERO_SILVER;
 /* Silver imagery is chosen to actually read as silver, not reused gold shots. */
 export const IMG_HERO_SILVER_POSTER = unsplash('1625627796701-e3c0911b89f3', 2000); // silver beaded necklace on black
-export const IMG_HERO_DIAMOND_VIDEO = null;
+export const IMG_HERO_DIAMOND_VIDEO = VIDEO_HERO_DIAMOND;
 export const IMG_HERO_DIAMOND_POSTER = unsplash('1515562141207-7a88fb7ce338', 2000);
 
 /* Full-width banner at the top of each collection page.
@@ -300,12 +349,12 @@ export const IMG_EDITORIAL_SILVER = unsplash('1535632066927-ab7c9ab60908', 1400)
 export const IMG_EDITORIAL_DIAMOND = unsplash('1515562141207-7a88fb7ce338', 1400);
 
 /**
- * Full-screen film section on the homepage. Ships as a local file so the
- * section works offline and nothing depends on a third party's hotlinking
- * policy. The poster shows first, on mobile, on slow connections and while the
- * film buffers — so keep it set even when the video is.
+ * Full-screen film section on the homepage. Set the link in VIDEO_SHOWCASE up
+ * in the control panel — a custom https link or the bundled 'media/showcase.mp4'.
+ * The poster shows first, on mobile, on slow connections and while the film
+ * buffers, so keep it set even when the video is.
  */
-export const IMG_SHOWCASE_VIDEO = 'media/showcase.mp4';
+export const IMG_SHOWCASE_VIDEO = VIDEO_SHOWCASE;
 export const IMG_SHOWCASE_POSTER = unsplash('1573408301185-9146fe634ad0', 2000);
 
 /* Standalone page imagery. */

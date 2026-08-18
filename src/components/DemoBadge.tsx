@@ -9,8 +9,9 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Database, X } from 'lucide-react';
 import { isDemoMode } from '../lib/api';
+import { STORAGE_PREFIX } from '@config';
 
-const DISMISS_KEY = 'aurevia.demoBadgeDismissed';
+const DISMISS_KEY = `${STORAGE_PREFIX}.demoBadgeDismissed`;
 
 export default function DemoBadge() {
   const [show, setShow] = useState(false);

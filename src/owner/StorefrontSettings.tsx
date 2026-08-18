@@ -9,6 +9,7 @@ import { THEMES } from '../theme/ThemeProvider';
 import { Button, Field, Input, Switch, Textarea, useToast } from '../components/ui';
 import { PageBody, PageHeader } from './OwnerLayout';
 import { Panel } from './Dashboard';
+import { SHOP_INSTAGRAM } from '@config';
 
 export default function StorefrontSettings() {
   const { business, refresh, can, categories, themes } = useAuth();
@@ -203,7 +204,7 @@ export default function StorefrontSettings() {
               <Textarea rows={6} value={form.aboutText} onChange={(e) => set({ aboutText: e.target.value })} maxLength={4000} />
             </Field>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Instagram handle"><Input value={form.instagram} onChange={(e) => set({ instagram: e.target.value })} placeholder="aurevia.maison" /></Field>
+              <Field label="Instagram handle"><Input value={form.instagram} onChange={(e) => set({ instagram: e.target.value })} placeholder={SHOP_INSTAGRAM} /></Field>
               <Field label="WhatsApp number"><Input value={form.whatsapp} onChange={(e) => set({ whatsapp: e.target.value })} placeholder="+919840021188" /></Field>
             </div>
           </div>

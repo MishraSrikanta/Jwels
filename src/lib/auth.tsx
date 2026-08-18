@@ -18,7 +18,7 @@ export interface User {
   email: string;
   role: Role;
   businessId: string | null;
-  /** Stable human-readable login handle, e.g. AUREVIA-OWN-01. Display only. */
+  /** Stable human-readable login handle, e.g. ACME-OWN-01. Display only. */
   userId?: string;
   /**
    * Set on accounts the platform generated. Until the holder replaces the

@@ -16,7 +16,7 @@ import { useAuth } from '../lib/auth';
 import { ThemeScope } from '../theme/ThemeProvider';
 import { Button, Field, Input, JewelGlyph, useToast } from '../components/ui';
 import LoadingScreen from '../components/LoadingScreen';
-import { platform } from '@config';
+import { platform, SHOP_LOADING_NAME } from '@config';
 
 const MIN_LENGTH = 8;
 
@@ -35,7 +35,7 @@ export default function Activate() {
   const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState(false);
 
-  if (loading) return <LoadingScreen label={platform.shortName} />;
+  if (loading) return <LoadingScreen label={SHOP_LOADING_NAME} />;
   if (!user) return <Navigate to="/login" replace />;
   if (user.role === 'developer') return <Navigate to="/dev" replace />;
   // Already activated — nothing to do here.

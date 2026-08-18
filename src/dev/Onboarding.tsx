@@ -22,7 +22,7 @@ import { money, titleCase } from '../lib/format';
 import {
   Badge, Button, Field, Input, Modal, Select, Switch, useToast,
 } from '../components/ui';
-import { platform } from '@config';
+import { platform, PROJECT_DOMAIN, SHOP_NAME } from '@config';
 
 /* --------------------------------------------------------------- utilities */
 
@@ -42,7 +42,7 @@ export const MAIL_DOMAIN = (() => {
   try {
     return new URL(platform.website).hostname.replace(/^www\./, '');
   } catch {
-    return 'aurevia.io';
+    return PROJECT_DOMAIN;
   }
 })();
 
@@ -124,7 +124,7 @@ export function CredentialsPanel({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${slugify(businessName ?? 'aurevia')}-credentials.txt`;
+    a.download = `${slugify(businessName ?? platform.name)}-credentials.txt`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -341,12 +341,12 @@ export default function BrandOnboarding({
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Jewellery brand name" required className="sm:col-span-2">
                 <Input value={form.brand.name} onChange={(e) => set('brand', { name: e.target.value })}
-                  placeholder="Aurevia Maison" autoFocus />
+                  placeholder={SHOP_NAME} autoFocus />
               </Field>
               <Field label="Storefront address" className="sm:col-span-2"
                 hint={form.brand.name ? `Their shop will live at /store/${slug || '…'}` : 'Derived from the brand name if left blank'}>
                 <Input value={form.brand.slug} onChange={(e) => set('brand', { slug: slugify(e.target.value) })}
-                  placeholder={slugify(form.brand.name) || 'aurevia-maison'} />
+                  placeholder={slugify(form.brand.name) || slugify(SHOP_NAME)} />
               </Field>
               <Field label="Legal business name" hint="As registered">
                 <Input value={form.brand.legalName} onChange={(e) => set('brand', { legalName: e.target.value })} />
